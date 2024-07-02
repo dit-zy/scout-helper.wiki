@@ -120,7 +120,7 @@ in order to support bear, we need the mob ids for each of the new patch hunt mar
 
 # TESTING
 
-testing can't actually be done until at least Hunt Helper is updated for the patch. but it really helps to use Coordinate Importer, and these instructions assume you have both plugins.
+testing can't actually be done until at least Hunt Helper is updated for the patch. but it really helps to also have Coordinate Importer, and these instructions assume you have both plugins.
 
 1. build your change and ensure Hunt Helper, Coordinate Importer, and Scout Helper are all enabled in game.
 1. go to [siren hunts](https://sirenhunts.com/scouting) or [bear toolkit](https://tracker.beartoolkit.com/train) and create a train for all mobs in the new patch.
