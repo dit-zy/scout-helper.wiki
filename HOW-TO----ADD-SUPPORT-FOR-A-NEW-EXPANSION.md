@@ -4,11 +4,13 @@ the following checklist summarizes the necessary updates, but the sections below
 
 # CHECKLIST
 
+1. fork the project (unless you are a collaborator) and create a new branch off of `main`.
 1. ([details](#territory-enum)) update the `Territory` enum.
 1. ([details](#patch-enum)) update the `Patch` enum.
 1. ([details](#siren-hunts-data)) obtain and update the siren data.
 1. ([details](#bear-toolkit-data)) obtain and update the bear data.
 1. ([details](#testing)) please please please test your update. check the details, i promise it's not as hard as it seems 🥺.
+1. push your branch and open a PR for us to pull your changes into `main`.
 
 # TERRITORY ENUM
 
