@@ -17,6 +17,7 @@ the following checklist summarizes the necessary updates, but the sections below
 1. add new values for each hunt region in the new patch, to [the `Territory` enum](https://github.com/dit-zy/scout-helper/blob/09d03e158d7a1c6d3ad360e60b8192a512b47145/ScoutHelper/Models/Territory.cs#L8).
 1. add entries to the end of [this conversion dictionary](https://github.com/dit-zy/scout-helper/blob/09d03e158d7a1c6d3ad360e60b8192a512b47145/ScoutHelper/Models/Territory.cs#L43) with the full display name of each new territory.
 1. add entries to [this list](https://github.com/dit-zy/scout-helper/blob/09d03e158d7a1c6d3ad360e60b8192a512b47145/ScoutHelper/Constants.cs#L25) with the number of instances for each new territory with more than one instance.
+1. update the date [here](https://github.com/dit-zy/scout-helper/blob/09d03e158d7a1c6d3ad360e60b8192a512b47145/ScoutHelper/Constants.cs#L24) with today's date. don't worry about the time as it's only there for multiple updates in one day.
 
 # PATCH ENUM
 
