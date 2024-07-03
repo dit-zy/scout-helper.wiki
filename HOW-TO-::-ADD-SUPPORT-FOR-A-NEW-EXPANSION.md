@@ -104,6 +104,7 @@ data needs to be added for the siren spawn points and hunt mark order, so the ur
 1. replace all map names with their actual names, in lowercase.
     + siren lists map names with short names, but we need the full name in the json.
     + make sure to replace the map names in both the "mobOrder" list and the "maps" object.
+1. update [the siren patch name dictionary](https://github.com/dit-zy/scout-helper/blob/09d03e158d7a1c6d3ad360e60b8192a512b47145/ScoutHelper/Managers/SirenManager.cs#L211) with an entry for the new patch.
 
 # BEAR TOOLKIT DATA
 
@@ -123,6 +124,7 @@ in order to support bear, we need the mob ids for each of the new patch hunt mar
 1. edit [the bear json file](https://github.com/dit-zy/scout-helper/blob/09d03e158d7a1c6d3ad360e60b8192a512b47145/ScoutHelper/Data/Bear.json) and add an entry for the new patch, at the bottom.
 1. for each hunt mark, add an entry mapping their properly capitalized name to the id found in step 1.
     + for any mobs with apostrophes (`'`) in their name, remove the apostrophe and include a comment as can be seen [here](https://github.com/dit-zy/scout-helper/blob/09d03e158d7a1c6d3ad360e60b8192a512b47145/ScoutHelper/Data/Bear.json#L52).
+1. update [the bear patch name dictionary](https://github.com/dit-zy/scout-helper/blob/09d03e158d7a1c6d3ad360e60b8192a512b47145/ScoutHelper/Managers/BearManager.cs#L155) with an entry for the new patch.
 
 # TESTING
 
