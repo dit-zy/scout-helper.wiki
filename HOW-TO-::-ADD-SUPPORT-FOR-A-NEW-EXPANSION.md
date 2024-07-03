@@ -39,34 +39,37 @@ data needs to be added for the siren spawn points and hunt mark order, so the ur
         .map(zone => {
             const marks = [...zone.querySelectorAll(':scope>h2')]
                 .map(mark => mark.textContent)
-    
+
             const img = zone.querySelector(':scope>img.zone')
             const spawns = [...zone.querySelectorAll(':scope>div.mark')]
                 .map((spawn, i) => {
-                    const getPosition = (style) => {
+                    const getPosition = (pos, size) => {
                         const mapBorder = img.computedStyleMap().get('border').toString().split(' ')[0].slice(0, -2);
                         // new maps seem to be 42x42 units in size, so multiply the % by 42
-                        return 42 * (spawn.offsetLeft - mapBorder + spawn.offsetWidth / 2) / img.width
+                        return 42 * (pos - mapBorder + size / 2) / img.width
                         // return 42 * parseFloat(style.match(/(\d+(?:\.\d+)?)%/)[1]) / 100;
                     }
                     return {
                         symbol: 'abcdefghijklmnopqrstuvwxyz'[i],
                         position: {
-                            x: getPosition(spawn.style.left),
-                            y: getPosition(spawn.style.top),
+                            x: getPosition(spawn.offsetLeft, spawn.offsetWidth),
+                            y: getPosition(spawn.offsetTop, spawn.offsetHeight),
                         },
                     }
                 })
-    
+
             return {
-                mapName: zone.id,
+                mapName: zone.id.slice(0, -1),
                 marks: marks,
                 spawns: spawns,
             }
         })
         .reduce((acc, map) => {
-            const mobListStr = map.marks.map(m => `"${m}"`).join(', ');
+            if (map.mapName in acc.maps) return acc
+            
+            const mobListStr = map.marks.map(m => `"${m.toLowerCase()}"`).join(', ');
             acc.mobOrder.push(`{"map": "${map.mapName}", "mobs": [${mobListStr}]}`)
+            
             acc.maps[map.mapName] = map.spawns
                 .reduce((acc, spawn) => {
                     const x = spawn.position.x.toFixed(1).padStart(4, ' ');
@@ -76,7 +79,7 @@ data needs to be added for the siren spawn points and hunt mark order, so the ur
                 }, [])
             return acc
         }, {mobOrder: [], maps: {}})
-    
+
     const mobOrder = patchData.mobOrder.map(line => `\t\t\t${line}`).join(',\n');
     const maps = Object.keys(patchData.maps).map(mapName => {
         const formattedSpawns = patchData.maps[mapName].map(line => `\t\t\t\t${line}`).join(',\n')
@@ -84,7 +87,6 @@ data needs to be added for the siren spawn points and hunt mark order, so the ur
     ${formattedSpawns}
     \t\t\t}`
     });
-    
     const formattedData = `\t"patch acronym": {
     \t\t"mobOrder": [
     ${mobOrder}
@@ -98,6 +100,10 @@ data needs to be added for the siren spawn points and hunt mark order, so the ur
 1. copy the output from the dev console and paste it directly into [Siren.json](https://github.com/dit-zy/scout-helper/blob/09d03e158d7a1c6d3ad360e60b8192a512b47145/ScoutHelper/Data/Siren.json) after all other patches (at the end of the file).
     + heads up, you may need to actually, like, drag select the console output in order to copy it.
     + also, your IDE might try to format things. please leave the formatting as is in the console output. you may need to do some kind of "paste as plain text" in order to accomplish this.
+1. replace "patch acronym" with the acronym for the new patch (like "ew" for endwalker).
+1. replace all map names with their actual names, in lowercase.
+    + siren lists map names with short names, but we need the full name in the json.
+    + make sure to replace the map names in both the "mobOrder" list and the "maps" object.
 
 # BEAR TOOLKIT DATA
 
