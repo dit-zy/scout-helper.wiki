@@ -171,11 +171,11 @@ NOTE: turtle is not yet implemented, but instructions are being added as we deve
 
     const patches = turtleData.flatMap(patch => {
         const mobs = patch.mobs.map(mob => {
-            return `"${mob.name}" : ${mob.id}`
+            return `"${mob.name.toLowerCase()}" : ${mob.id}`
         })
         const maps = patch.maps.flatMap(map => {
             const points = map.points.map(p => `"${p.id}": {"x": "${p.x}", "y": "${p.y}"}`)
-            return `"${map.name}": {
+            return `"${map.name.toLowerCase()}": {
     \t"id": ${map.id},
     \t"points": {
     ${f(2, points)}
