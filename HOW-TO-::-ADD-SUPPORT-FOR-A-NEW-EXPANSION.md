@@ -9,6 +9,7 @@ the following checklist summarizes the necessary updates, but the sections below
 1. ([details](#patch-enum)) update the `Patch` enum.
 1. ([details](#siren-hunts-data)) obtain and update the siren data.
 1. ([details](#bear-toolkit-data)) obtain and update the bear data.
+1. ([details](#turtle-scouter-data)) obtain and update the turtle data.
 1. ([details](#testing)) please please please test your update. check the details, i promise it's not as hard as it seems 🥺.
 1. push your branch and open a PR for us to pull your changes into `main`.
 
@@ -125,6 +126,80 @@ in order to support bear, we need the mob ids for each of the new patch hunt mar
 1. for each hunt mark, add an entry mapping their properly capitalized name to the id found in step 1.
     + for any mobs with apostrophes (`'`) in their name, remove the apostrophe and include a comment as can be seen [here](https://github.com/dit-zy/scout-helper/blob/09d03e158d7a1c6d3ad360e60b8192a512b47145/ScoutHelper/Data/Bear.json#L52).
 1. update [the bear patch name dictionary](https://github.com/dit-zy/scout-helper/blob/09d03e158d7a1c6d3ad360e60b8192a512b47145/ScoutHelper/Managers/BearManager.cs#L155) with an entry for the new patch.
+
+# TURTLE SCOUTER DATA
+
+NOTE: turtle is not yet implemented, but instructions are being added as we develop it.
+
+1. go to the [turtle scouter](https://scout.wobbuffet.net/) webpage.
+1. open the dev console (`ctrl+shift+i` in chrome).
+1. run the following code in the dev console, to extract the spawn point information for _all_ patches:
+    ```javascript
+    const turtleData = JSON
+        .parse($('body>div#app').getAttribute('data-page'))
+        .props.expac.map(exp => {
+            return {
+                id: exp.id,
+                name: exp.abbreviation,
+                mobs: exp.zones.flatMap(zone => {
+                    return zone.mobs.map(m => {
+                        return {id: m.id, name: m.name}
+                    })
+                }),
+                maps: exp.zones.map(zone => {
+                    return {
+                        id: zone.id,
+                        name: zone.name,
+                        points: zone.spawn_points.map(p => {
+                            return {
+                                id: p.id,
+                                x: p.x.padStart(5, ' '),
+                                y: p.y.padStart(5, ' '),
+                            }
+                        }),
+                    }
+                }),
+            }
+        })
+
+    const f = (indent, ls) => {
+        ts = '\t'.repeat(indent)
+        return ls
+            .map(lines => lines.split('\n').map(line => ts + line).join('\n'))
+            .join(',\n')
+    }
+
+    const patches = turtleData.flatMap(patch => {
+        const mobs = patch.mobs.map(mob => {
+            return `"${mob.name}" : ${mob.id}`
+        })
+        const maps = patch.maps.flatMap(map => {
+            const points = map.points.map(p => `"${p.id}": {"x": "${p.x}", "y": "${p.y}"}`)
+            return `"${map.name}": {
+    \t"id": ${map.id},
+    \t"points": {
+    ${f(2, points)}
+    \t}
+    }`
+        })
+        return `"${patch.name.toLowerCase()}" : {
+    \t"id": ${patch.id},
+    \t"mobs": {
+    ${f(2, mobs)}
+    \t},
+    \t"maps": {
+    ${f(2, maps)}
+    \t}
+    }`
+    })
+    console.log(`{
+    ${f(1, patches)}
+    }`)
+    ```
+1. copy the output from the dev console and replace the entire contents of TBD, with the copied text.
+    + heads up, you may need to actually, like, drag select the console output in order to copy it.
+    + also, your IDE might try to format things. please leave the formatting as is in the console output. you may need to do some kind of "paste as plain text" in order to accomplish this.
+1. update TBD with an entry for the new patch.
 
 # TESTING
 
